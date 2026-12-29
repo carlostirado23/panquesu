@@ -9,7 +9,7 @@ export default function Footer() {
 
           {/* Marca */}
           <div className="md:col-span-4">
-            <p className="font-texto font-medium tracking-[0.22em] text-xs uppercase text-queso mb-4">Panquesú</p>
+            <p className="font-texto font-medium tracking-[0.22em] text-xs uppercase text-queso mb-4">Horno Sinú</p>
             <p className="font-texto text-base leading-relaxed max-w-xs">
               La mejor panadería artesanal de Montería, Colombia. Horneado con amor desde el corazón
               costeño.
@@ -47,14 +47,14 @@ export default function Footer() {
         {/* Marca gigante */}
         <p
           aria-hidden="true"
-          className="font-titular text-[clamp(3.5rem,17.6vw,15.75rem)] leading-[0.9] tracking-[-0.02em] -ml-[0.04em] mt-14 md:mt-20 text-tinta/25 select-none"
+          className="font-titular whitespace-nowrap text-[clamp(2.75rem,14.6vw,12.75rem)] leading-[0.9] tracking-[-0.02em] -ml-[0.04em] mt-14 md:mt-20 text-tinta/25 select-none"
         >
-          Panquesú
+          Horno Sinú
         </p>
 
         {/* Pie */}
         <div className="flex flex-col items-start justify-between gap-2 pt-6 pb-24 border-t border-mantequilla/30 sm:flex-row sm:items-center sm:pb-6 sm:pr-44 font-texto text-sm">
-          <p>© {new Date().getFullYear()} Panquesú · Todos los derechos reservados</p>
+          <p>© {new Date().getFullYear()} Horno Sinú · Todos los derechos reservados</p>
           <p>
             Hecho por{' '}
             <a

@@ -21,7 +21,7 @@ export default function About() {
           </h2>
           <div className="font-texto text-lg leading-relaxed max-w-xl space-y-5">
             <p>
-              Panquesú nació con la misión de llevar el pan artesanal más delicioso a cada barrio de Montería.
+              Horno Sinú nació con la misión de llevar el pan artesanal más delicioso a cada barrio de Montería.
               Con ingredientes frescos y recetas que mezclan la tradición costeña con la innovación panadera,
               cada producto es una experiencia única.
             </p>

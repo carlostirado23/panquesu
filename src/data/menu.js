@@ -3,7 +3,7 @@ export const menu = [
     categoria: "Panes",
     emoji: "🥐",
     items: [
-      { id: 1,  nombre: "Panquesu",        precio: 5000,  descripcion: "La especialidad irresistible de la casa, esponjoso y dorado",         color: "from-amber-100 to-yellow-50"  },
+      { id: 1,  nombre: "Pan Sinú",        precio: 5000,  descripcion: "La especialidad irresistible de la casa, esponjoso y dorado",         color: "from-amber-100 to-yellow-50"  },
       { id: 2,  nombre: "Pan de Queso",    precio: 4000,  descripcion: "Suave por dentro, crujiente por fuera, con queso costeño",             color: "from-orange-100 to-amber-50"  },
       { id: 3,  nombre: "Breddy",          precio: 3500,  descripcion: "Tierno y esponjoso, perfecto para cualquier momento",                  color: "from-yellow-100 to-amber-50"  },
       { id: 4,  nombre: "Pandebono",       precio: 3000,  descripcion: "Receta tradicional colombiana, calentito y delicioso",                 color: "from-amber-100 to-orange-50"  },

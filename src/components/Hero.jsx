@@ -24,8 +24,8 @@ export default function Hero() {
             <span className="fade-up-2 block text-[clamp(1.75rem,4.2vw,3.75rem)] leading-none">
               Bienvenidos a
             </span>
-            <span className="fade-up-2 block text-corozo text-[clamp(3.5rem,17.6vw,15.75rem)] leading-[0.9] -ml-[0.04em] tracking-[-0.02em]">
-              Panquesú
+            <span className="fade-up-2 block text-corozo whitespace-nowrap text-[clamp(2.75rem,14.6vw,12.75rem)] leading-[0.9] -ml-[0.04em] tracking-[-0.02em]">
+              Horno Sinú
             </span>
           </h1>
         </div>

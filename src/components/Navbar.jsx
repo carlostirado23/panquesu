@@ -31,7 +31,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <a href={isMenuPage ? '/' : '#inicio'} className="font-titular text-2xl leading-none transition-colors hover:text-corozo">
-          Panquesú
+          Horno Sinú
         </a>
 
         {/* Desktop links */}

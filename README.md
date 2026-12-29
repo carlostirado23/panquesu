@@ -1,6 +1,6 @@
-# 🥐 Panquesú – App Web
+# 🥐 Horno Sinú – App Web
 
-Página web oficial de **Panquesú**, la panadería artesanal de Montería, Colombia.
+Página web oficial de **Horno Sinú**, la panadería artesanal de Montería, Colombia.
 
 ## Tecnologías
 

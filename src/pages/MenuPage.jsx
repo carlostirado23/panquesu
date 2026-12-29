@@ -13,7 +13,7 @@ export default function MenuPage() {
   return (
     <CartProvider>
       <Navbar />
-      <div className="pt-20">
+      <div className="pt-[68px]">
         <Menu />
       </div>
       <Footer />

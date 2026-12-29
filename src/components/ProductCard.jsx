@@ -5,54 +5,49 @@ export default function ProductCard({ item, onOpen }) {
   const inCart = items.find(i => i.id === item.id);
 
   return (
-    <div
+    <li
       onClick={() => onOpen(item)}
-      className={`card-hover cursor-pointer rounded-2xl overflow-hidden bg-gradient-to-br ${item.color} border border-sand-300/40 shadow-md`}
+      className="group cursor-pointer grid grid-cols-[1fr_auto] gap-x-4 items-center border-t-2 border-tinta py-5 md:py-6 px-1 md:px-4 transition-colors duration-200 hover:bg-mantequilla"
     >
-      {/* Emoji */}
-      <div className="h-40 flex items-center justify-center bg-white/30 backdrop-blur-sm relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #b87333 1px, transparent 0)', backgroundSize: '16px 16px' }}
-        />
-        <span className="text-6xl relative z-10">{item.emoji}</span>
-      </div>
-
       {/* Info */}
-      <div className="p-4">
-        <h3 className="font-display font-bold text-espresso-900 text-lg mb-1 leading-tight">
-          {item.nombre}
+      <div className="min-w-0">
+        <h3 className="font-titular text-2xl md:text-3xl leading-tight transition-colors duration-200 group-hover:text-corozo">
+          <button type="button" className="text-left">{item.nombre}</button>
         </h3>
-        <p className="font-body text-espresso-800/70 text-sm mb-3 leading-relaxed line-clamp-2">
+        <p className="font-texto text-sm md:text-base text-tinta/80 mt-1 leading-relaxed">
           {item.descripcion}
         </p>
-        <div className="flex items-center justify-between">
-          <span className="font-display font-bold text-caramel-600 text-xl">
-            ${item.precio.toLocaleString()}
-          </span>
-
-          {inCart ? (
-            <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
-              <button
-                onClick={() => update(item.id, inCart.cantidad - 1)}
-                className="w-7 h-7 rounded-full bg-espresso-900/15 text-espresso-900 font-bold flex items-center justify-center hover:bg-espresso-900/25 transition-colors"
-              >−</button>
-              <span className="font-body font-bold text-espresso-900 w-5 text-center text-sm">{inCart.cantidad}</span>
-              <button
-                onClick={() => update(item.id, inCart.cantidad + 1)}
-                className="w-7 h-7 rounded-full bg-espresso-900 text-cream-50 font-bold flex items-center justify-center hover:bg-caramel-500 transition-colors"
-              >+</button>
-            </div>
-          ) : (
-            <button
-              onClick={e => { e.stopPropagation(); add(item); }}
-              className="bg-espresso-900 hover:bg-caramel-500 text-cream-50 text-xs font-body font-semibold px-3 py-1.5 rounded-full transition-colors duration-200"
-            >
-              + Agregar
-            </button>
-          )}
-        </div>
       </div>
-    </div>
+
+      {/* Precio + acción */}
+      <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-6">
+        <span className="font-titular text-2xl md:text-3xl leading-none whitespace-nowrap">
+          ${item.precio.toLocaleString()}
+        </span>
+
+        {inCart ? (
+          <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
+            <button
+              onClick={() => update(item.id, inCart.cantidad - 1)}
+              aria-label={`Quitar un ${item.nombre}`}
+              className="w-11 h-11 rounded-full border-2 border-tinta font-texto font-bold text-lg flex items-center justify-center transition-colors hover:bg-tinta hover:text-mantequilla"
+            >−</button>
+            <span className="font-titular text-xl w-7 text-center">{inCart.cantidad}</span>
+            <button
+              onClick={() => update(item.id, inCart.cantidad + 1)}
+              aria-label={`Agregar otro ${item.nombre}`}
+              className="w-11 h-11 rounded-full bg-corozo text-mantequilla font-texto font-bold text-lg flex items-center justify-center transition-colors hover:bg-tinta"
+            >+</button>
+          </div>
+        ) : (
+          <button
+            onClick={e => { e.stopPropagation(); add(item); }}
+            className="min-h-[44px] px-5 rounded-full bg-tinta text-mantequilla font-texto font-semibold text-xs tracking-[0.12em] uppercase whitespace-nowrap transition-colors duration-200 hover:bg-corozo"
+          >
+            + Agregar
+          </button>
+        )}
+      </div>
+    </li>
   );
 }

@@ -1,4 +1,4 @@
-const WA_NUMBER = '573013325096'; // ← cambia por tu número real
+import { WA_NUMBER } from '../config';
 
 export default function WAButton() {
   return (
@@ -7,9 +7,10 @@ export default function WAButton() {
       target="_blank"
       rel="noreferrer"
       title="Escríbenos por WhatsApp"
-      className="fixed z-40 flex items-center justify-center text-2xl text-white transition-colors bg-green-500 rounded-full shadow-xl wa-btn bottom-6 right-6 hover:bg-green-600 w-14 h-14 shadow-green-500/40"
+      className="wa-btn fixed z-40 bottom-6 right-6 inline-flex items-center gap-2.5 min-h-[48px] px-5 rounded-full bg-tinta text-mantequilla font-texto font-semibold text-sm shadow-xl shadow-tinta/30 transition-colors hover:bg-green-700"
     >
-      💬
+      <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
+      WhatsApp
     </a>
   );
 }

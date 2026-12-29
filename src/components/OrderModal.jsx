@@ -24,27 +24,26 @@ export default function OrderModal({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-espresso-900/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative z-10 bg-cream-50 rounded-3xl shadow-2xl max-w-sm w-full p-6">
+      <div className="absolute inset-0 bg-tinta/70 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative z-10 bg-crema text-tinta rounded-2xl shadow-2xl max-w-sm w-full p-6 md:p-8 modal-overlay">
 
         {enviado ? (
-          <div className="text-center py-4">
-            <div className="text-6xl mb-4">✅</div>
-            <h2 className="font-display text-2xl font-bold text-espresso-900 mb-2">¡Pedido enviado!</h2>
-            <p className="font-body text-espresso-800/70 text-sm mb-6 leading-relaxed">
+          <div className="py-2">
+            <h2 className="font-titular text-4xl leading-[0.95] text-corozo mb-4">¡Pedido enviado!</h2>
+            <p className="font-texto text-base mb-8 leading-relaxed">
               WhatsApp se abrió con tu pedido listo.<br />Solo toca <strong>Enviar</strong> en WhatsApp.
             </p>
             <button
               onClick={onClose}
-              className="w-full bg-espresso-900 text-cream-50 font-body font-semibold py-3 rounded-2xl hover:bg-espresso-800 transition-colors"
+              className="w-full min-h-[52px] bg-tinta text-mantequilla font-texto font-semibold rounded-full transition-colors hover:bg-corozo"
             >
               Cerrar
             </button>
           </div>
         ) : (
           <>
-            <h2 className="font-display text-2xl font-bold text-espresso-900 mb-1">¿Cuál es tu mesa?</h2>
-            <p className="font-body text-espresso-800/60 text-sm mb-5">
+            <h2 className="font-titular text-4xl leading-[0.95] mb-3">¿Cuál es tu mesa?</h2>
+            <p className="font-texto text-sm text-tinta/80 mb-5">
               Ingresa el número para que sepamos dónde llevar tu pedido.
             </p>
 
@@ -52,36 +51,37 @@ export default function OrderModal({ onClose }) {
               type="number"
               min="1"
               placeholder="Número de mesa"
+              aria-label="Número de mesa"
               value={mesa}
               onChange={e => setMesa(e.target.value)}
               autoFocus
-              className="w-full border-2 border-sand-300 focus:border-caramel-400 rounded-xl px-4 py-3 font-body text-espresso-900 text-xl text-center mb-4 outline-none transition-colors bg-white"
+              className="w-full border-2 border-tinta focus:border-corozo rounded-xl px-4 py-3 font-titular text-2xl text-center mb-5 outline-none transition-colors bg-white placeholder:font-texto placeholder:text-base placeholder:text-tinta/60"
             />
 
             {/* Resumen */}
-            <div className="bg-white rounded-2xl p-4 mb-4 space-y-1.5 max-h-44 overflow-y-auto">
+            <div className="mb-5 max-h-44 overflow-y-auto border-t-2 border-tinta pt-3 space-y-1.5">
               {items.map(i => (
-                <div key={i.id} className="flex justify-between font-body text-sm">
-                  <span className="text-espresso-800">{i.cantidad}x {i.nombre}</span>
-                  <span className="text-caramel-600 font-semibold">${(i.precio * i.cantidad).toLocaleString()}</span>
+                <div key={i.id} className="flex justify-between gap-3 font-texto text-sm">
+                  <span>{i.cantidad}x {i.nombre}</span>
+                  <span className="font-semibold">${(i.precio * i.cantidad).toLocaleString()}</span>
                 </div>
               ))}
-              <div className="border-t border-sand-300 pt-2 mt-1 flex justify-between font-body font-bold text-espresso-900">
-                <span>Total</span>
-                <span className="text-caramel-600">${total.toLocaleString()} COP</span>
+              <div className="border-t-2 border-tinta pt-3 mt-3 flex items-baseline justify-between">
+                <span className="font-texto font-medium tracking-[0.22em] text-xs uppercase">Total</span>
+                <span className="font-titular text-2xl text-corozo">${total.toLocaleString()} COP</span>
               </div>
             </div>
 
             <button
               onClick={handleEnviar}
               disabled={!mesa.trim()}
-              className="w-full bg-green-500 hover:bg-green-600 disabled:bg-sand-300 disabled:cursor-not-allowed text-white font-body font-bold py-4 rounded-2xl transition-colors flex items-center justify-center gap-2"
+              className="w-full min-h-[56px] bg-green-700 hover:bg-green-800 disabled:bg-tinta/20 disabled:text-tinta/60 disabled:cursor-not-allowed text-white font-texto font-semibold rounded-full transition-colors flex items-center justify-center gap-2.5"
             >
-              <span>📱</span> Enviar pedido por WhatsApp
+              Enviar pedido por WhatsApp
             </button>
             <button
               onClick={onClose}
-              className="w-full mt-3 text-espresso-800/50 hover:text-espresso-900 font-body text-sm py-2 transition-colors"
+              className="w-full mt-2 min-h-[44px] font-texto text-sm underline underline-offset-4 transition-colors hover:text-corozo"
             >
               Cancelar
             </button>

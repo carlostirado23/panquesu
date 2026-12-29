@@ -1,65 +1,80 @@
 import { Link } from 'react-router-dom';
+import { menu, sedes } from '../data/menu';
+
+const panes     = menu.flatMap((c) => c.items.map((i) => i.nombre));
+const productos = panes.length;
+
+const stats = [
+  [sedes.length, 'Sedes'],
+  [productos, 'Productos'],
+  ['100%', 'Artesanal'],
+];
 
 export default function Hero() {
   return (
-    <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-espresso-900 grain">
+    <section id="inicio" className="relative bg-mantequilla text-tinta grain overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 pt-28 md:pt-36 pb-24 md:pb-14 min-h-[calc(100svh-4.5rem)] flex flex-col justify-between gap-12">
 
-      {/* Decorative blobs */}
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-caramel-500/20 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-caramel-400/10 blur-3xl pointer-events-none" />
+        <div>
+          <p className="fade-up font-texto font-medium tracking-[0.22em] text-xs md:text-sm uppercase mb-6 md:mb-8">
+            Montería, Colombia · Desde el corazón
+          </p>
 
-      {/* Dot grid */}
-      <div
-        className="absolute inset-0 opacity-5 pointer-events-none"
-        style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #d4923a 1px, transparent 0)', backgroundSize: '40px 40px' }}
-      />
-
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <p className="fade-up text-caramel-400 font-body font-medium tracking-[0.3em] text-sm uppercase mb-4">
-          Montería, Colombia · Desde el corazón
-        </p>
-
-        <h1 className="fade-up-2 font-display text-6xl md:text-8xl font-bold text-cream-50 leading-none mb-2">
-          Bienvenidos a
-        </h1>
-        <h1 className="fade-up-2 font-display text-6xl md:text-8xl font-bold italic text-caramel-400 leading-none mb-6">
-          Panquesú
-        </h1>
-
-        <p className="fade-up-3 font-body text-cream-200 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-          Horneado con amor en cada rincón de Montería. La tradición panadera costeña en su forma más deliciosa.
-        </p>
-
-        <div className="fade-up-4 flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
-            to="/menu"
-            className="bg-caramel-500 hover:bg-caramel-400 text-white font-body font-semibold px-8 py-4 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-caramel-500/30 hover:-translate-y-0.5 text-sm tracking-wide uppercase"
-          >
-            Ver Menú 🥐
-          </Link>
-          <a
-            href="#sedes"
-            className="border border-cream-200/40 hover:border-caramel-400 text-cream-100 hover:text-caramel-400 font-body font-semibold px-8 py-4 rounded-full transition-all duration-200 text-sm tracking-wide uppercase"
-          >
-            Nuestras Sedes
-          </a>
+          <h1 className="font-titular">
+            <span className="fade-up-2 block text-[clamp(1.75rem,4.2vw,3.75rem)] leading-none">
+              Bienvenidos a
+            </span>
+            <span className="fade-up-2 block text-corozo text-[clamp(3.5rem,17.6vw,15.75rem)] leading-[0.9] -ml-[0.04em] tracking-[-0.02em]">
+              Panquesú
+            </span>
+          </h1>
         </div>
 
-        {/* Stats */}
-        <div className="fade-up-4 mt-16 flex justify-center gap-10 text-cream-200">
-          {[['4', 'Sedes'], ['15+', 'Productos'], ['100%', 'Artesanal']].map(([n, l]) => (
-            <div key={l} className="text-center">
-              <div className="font-display text-3xl font-bold text-caramel-400">{n}</div>
-              <div className="font-body text-xs tracking-widest uppercase mt-1 opacity-70">{l}</div>
+        <div className="grid gap-10 md:grid-cols-12 md:items-end">
+          <div className="fade-up-3 md:col-span-6">
+            <p className="font-texto text-lg md:text-xl leading-relaxed max-w-xl mb-8">
+              Horneado con amor en cada rincón de Montería. La tradición panadera costeña en su forma más deliciosa.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                to="/menu"
+                className="inline-flex items-center justify-center min-h-[52px] px-8 rounded-full bg-tinta text-mantequilla font-texto font-semibold text-sm tracking-[0.12em] uppercase transition-colors duration-200 hover:bg-corozo"
+              >
+                Ver Menú
+              </Link>
+              <a
+                href="#sedes"
+                className="inline-flex items-center justify-center min-h-[52px] px-8 rounded-full border-2 border-tinta font-texto font-semibold text-sm tracking-[0.12em] uppercase transition-colors duration-200 hover:bg-tinta hover:text-mantequilla"
+              >
+                Nuestras Sedes
+              </a>
             </div>
-          ))}
+          </div>
+
+          <dl className="fade-up-4 md:col-span-5 md:col-start-8 grid grid-cols-3 border-t-2 border-tinta">
+            {stats.map(([n, l]) => (
+              <div key={l} className="pt-4 pr-4">
+                <dd className="font-titular text-4xl md:text-5xl leading-none">{n}</dd>
+                <dt className="font-texto text-xs tracking-[0.18em] uppercase mt-2">{l}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-cream-200/30 rounded-full flex items-start justify-center pt-2">
-          <div className="w-1.5 h-3 bg-caramel-400 rounded-full" />
+      {/* Cinta con los productos del menú */}
+      <div className="marquee bg-corozo text-mantequilla py-4 overflow-hidden" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0">
+              {panes.map((nombre) => (
+                <span key={nombre} className="flex items-center font-titular text-2xl md:text-3xl whitespace-nowrap">
+                  <span className="px-6 md:px-8">{nombre}</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-queso" />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -9,46 +9,44 @@ export default function Modal({ item, onClose }) {
       onClick={onClose}
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-espresso-900/70 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-tinta/70 backdrop-blur-sm" />
 
       {/* Card */}
       <div
-        className={`relative z-10 bg-gradient-to-br ${item.color} rounded-3xl shadow-2xl max-w-md w-full overflow-hidden modal-overlay`}
+        className="relative z-10 bg-mantequilla text-tinta rounded-2xl shadow-2xl max-w-md w-full overflow-hidden modal-overlay"
         onClick={e => e.stopPropagation()}
       >
-        {/* Emoji hero */}
-        <div className="h-52 flex items-center justify-center relative bg-white/30">
-          <span className="text-8xl">{item.emoji}</span>
-          <button
-            onClick={onClose}
-            aria-label="Cerrar"
-            className="absolute top-4 right-4 bg-espresso-900/70 text-cream-50 w-8 h-8 rounded-full flex items-center justify-center text-sm hover:bg-espresso-900 transition-colors"
-          >
-            ✕
-          </button>
-        </div>
+        <div className="p-6 md:p-8">
+          <div className="flex items-start justify-between gap-4 mb-3">
+            <h2 className="font-titular text-4xl md:text-5xl leading-[0.95] text-corozo">{item.nombre}</h2>
+            <button
+              onClick={onClose}
+              aria-label="Cerrar"
+              className="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-full border-2 border-tinta flex items-center justify-center text-sm transition-colors hover:bg-tinta hover:text-mantequilla"
+            >
+              ✕
+            </button>
+          </div>
 
-        {/* Details */}
-        <div className="p-6">
-          <h2 className="font-display font-bold text-espresso-900 text-3xl mb-2">{item.nombre}</h2>
-          <p className="font-body text-espresso-800/80 mb-5 leading-relaxed">{item.descripcion}</p>
+          <p className="font-texto text-lg leading-relaxed mb-8">{item.descripcion}</p>
 
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-t-2 border-tinta pt-5">
             <div>
-              <p className="font-body text-espresso-800/60 text-xs uppercase tracking-wider">Precio</p>
-              <p className="font-display font-bold text-caramel-600 text-3xl">
+              <p className="font-texto font-medium text-xs uppercase tracking-[0.22em] mb-1">Precio</p>
+              <p className="font-titular text-4xl leading-none">
                 ${item.precio.toLocaleString()}
+                <span className="font-texto font-medium text-xs tracking-[0.18em] ml-2">COP</span>
               </p>
-              <p className="font-body text-espresso-800/50 text-xs">COP</p>
             </div>
 
             <a
               href={`https://wa.me/${WA_NUMBER}?text=Hola! Quiero pedir un(a) ${item.nombre} 🥐`}
               target="_blank"
               rel="noreferrer"
-              className="bg-green-500 hover:bg-green-600 text-white font-body font-semibold px-6 py-3 rounded-full transition-colors flex items-center gap-2 text-sm"
+              className="inline-flex items-center gap-2.5 min-h-[48px] px-6 rounded-full bg-green-700 hover:bg-green-800 text-white font-texto font-semibold text-sm transition-colors"
             >
-              <span>📱</span> Pedir por WhatsApp
+              <span className="w-2.5 h-2.5 rounded-full bg-green-300" />
+              Pedir por WhatsApp
             </a>
           </div>
         </div>

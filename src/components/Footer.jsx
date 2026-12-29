@@ -1,80 +1,73 @@
 import { sedes } from '../data/menu';
-
-const WA_NUMBER = "573013325096"; 
+import { WA_NUMBER } from '../config';
 
 export default function Footer() {
   return (
-      <footer id="contacto" className="pb-6 bg-espresso-900 text-cream-200 pt-14 grain">
-          <div className="max-w-6xl px-5 mx-auto">
-              <div className="grid gap-10 mb-10 md:grid-cols-3">
-                  {/* Brand */}
-                  <div>
-                      <div className="flex items-center gap-2 mb-4">
-                          <span className="text-2xl">🥐</span>
-                          <span className="text-2xl font-bold font-display text-cream-50">Panquesú</span>
-                      </div>
-                      <p className="text-sm leading-relaxed font-body text-cream-200/60">
-                          La mejor panadería artesanal de Montería, Colombia. Horneado con amor desde el corazón
-                          costeño.
-                      </p>
-                  </div>
+    <footer id="contacto" className="bg-corozo text-mantequilla pt-16 md:pt-20 overflow-hidden">
+      <div className="max-w-7xl px-5 md:px-8 mx-auto">
+        <div className="grid gap-12 md:grid-cols-12">
 
-                  {/* Sedes */}
-                  <div>
-                      <h3 className="mb-4 font-semibold tracking-wide font-body text-cream-50">Sedes</h3>
-                      <ul className="space-y-2">
-                          {sedes.map((s, i) => (
-                              <li key={i} className="flex items-start gap-2 text-sm font-body text-cream-200/60">
-                                  <span className="mt-0.5">{s.icono}</span>
-                                  <span>{s.direccion}</span>
-                              </li>
-                          ))}
-                      </ul>
-                  </div>
-
-                  {/* Contacto */}
-                  <div>
-                      <h3 className="mb-4 font-semibold tracking-wide font-body text-cream-50">Contacto</h3>
-                      <div className="space-y-3">
-                          <a
-                              href={`https://wa.me/${WA_NUMBER}`}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="flex items-center gap-3 px-4 py-3 transition-colors border bg-green-600/20 hover:bg-green-600/30 border-green-500/30 rounded-xl">
-                              <span className="text-xl">📱</span>
-                              <div>
-                                  <p className="text-sm font-medium text-green-400 font-body">WhatsApp</p>
-                                  <p className="text-xs font-body text-cream-200/60">+57 301 332 5096</p>
-                              </div>
-                          </a>
-                          <div className="flex items-center gap-3 px-4 py-3 border bg-cream-50/5 border-cream-50/10 rounded-xl">
-                              <span className="text-xl">📍</span>
-                              <div>
-                                  <p className="text-sm font-medium font-body text-cream-100">Montería</p>
-                                  <p className="text-xs font-body text-cream-200/60">Córdoba, Colombia</p>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-
-              {/* Bottom */}
-              <div className="flex flex-col items-center justify-between gap-3 pt-6 border-t border-cream-50/10 sm:flex-row">
-                  <p className="text-xs font-body text-cream-200/40">
-                      © {new Date().getFullYear()} Panquesú · Todos los derechos reservados
-                  </p>
-                  <p className="text-xs font-body text-cream-200/40">
-                      Hecho por{" "}
-                      <a
-                          href="https://www.instagram.com/carlosmariotirado/"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="underline text-cream-200/60 hover:text-cream-200">
-                          Carlos Tirado
-                      </a>
-                  </p>
-              </div>
+          {/* Marca */}
+          <div className="md:col-span-4">
+            <p className="font-texto font-medium tracking-[0.22em] text-xs uppercase text-queso mb-4">Panquesú</p>
+            <p className="font-texto text-base leading-relaxed max-w-xs">
+              La mejor panadería artesanal de Montería, Colombia. Horneado con amor desde el corazón
+              costeño.
+            </p>
           </div>
-      </footer>
+
+          {/* Sedes */}
+          <div className="md:col-span-4">
+            <h3 className="font-texto font-medium tracking-[0.22em] text-xs uppercase text-queso mb-4">Sedes</h3>
+            <ul className="space-y-2 font-texto text-base">
+              {sedes.map((s) => (
+                <li key={s.nombre}>{s.direccion}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contacto */}
+          <div className="md:col-span-4">
+            <h3 className="font-texto font-medium tracking-[0.22em] text-xs uppercase text-queso mb-4">Contacto</h3>
+            <a
+              href={`https://wa.me/${WA_NUMBER}`}
+              target="_blank"
+              rel="noreferrer"
+              className="group block mb-4"
+            >
+              <span className="block font-texto text-sm">WhatsApp</span>
+              <span className="font-titular text-3xl md:text-4xl underline decoration-2 underline-offset-8 decoration-mantequilla/40 transition-colors group-hover:decoration-queso group-hover:text-queso">
+                +57 301 332 5096
+              </span>
+            </a>
+            <p className="font-texto text-base">Montería · Córdoba, Colombia</p>
+          </div>
+        </div>
+
+        {/* Marca gigante */}
+        <p
+          aria-hidden="true"
+          className="font-titular text-[clamp(3.5rem,17.6vw,15.75rem)] leading-[0.9] tracking-[-0.02em] -ml-[0.04em] mt-14 md:mt-20 text-tinta/25 select-none"
+        >
+          Panquesú
+        </p>
+
+        {/* Pie */}
+        <div className="flex flex-col items-start justify-between gap-2 pt-6 pb-24 border-t border-mantequilla/30 sm:flex-row sm:items-center sm:pb-6 sm:pr-44 font-texto text-sm">
+          <p>© {new Date().getFullYear()} Panquesú · Todos los derechos reservados</p>
+          <p>
+            Hecho por{' '}
+            <a
+              href="https://www.instagram.com/carlosmariotirado/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4 hover:text-queso"
+            >
+              Carlos Tirado
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }

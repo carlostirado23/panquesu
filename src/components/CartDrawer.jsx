@@ -12,64 +12,67 @@ export default function CartDrawer({ onPedir }) {
       {/* Floating pill */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-espresso-900 text-cream-50 pl-4 pr-6 py-3 rounded-full shadow-2xl flex items-center gap-3 font-body font-semibold hover:bg-caramel-600 transition-colors"
+        className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 min-h-[52px] bg-corozo text-mantequilla pl-3 pr-6 rounded-full shadow-2xl shadow-tinta/30 flex items-center gap-3 font-texto font-semibold whitespace-nowrap transition-colors hover:bg-tinta"
       >
-        <span className="bg-caramel-500 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold">
+        <span className="bg-queso text-tinta text-sm w-8 h-8 rounded-full flex items-center justify-center font-bold">
           {count}
         </span>
         <span>Ver pedido</span>
-        <span className="font-display font-bold text-caramel-400">${total.toLocaleString()}</span>
+        <span className="font-titular text-lg">${total.toLocaleString()}</span>
       </button>
 
       {/* Drawer */}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end">
-          <div className="absolute inset-0 bg-espresso-900/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className="relative w-full bg-cream-50 rounded-t-3xl p-6 max-h-[80vh] overflow-y-auto shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center">
+          <div className="absolute inset-0 bg-tinta/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div className="relative w-full max-w-2xl bg-crema text-tinta rounded-t-2xl p-6 md:p-8 max-h-[80vh] overflow-y-auto shadow-2xl modal-overlay">
 
             <div className="flex items-center justify-between mb-5">
-              <h2 className="font-display text-2xl font-bold text-espresso-900">Tu pedido</h2>
+              <h2 className="font-titular text-4xl leading-none">Tu pedido</h2>
               <button
                 onClick={() => setOpen(false)}
-                className="text-espresso-800/50 hover:text-espresso-900 w-8 h-8 flex items-center justify-center text-lg transition-colors"
+                aria-label="Cerrar"
+                className="w-11 h-11 rounded-full border-2 border-tinta flex items-center justify-center text-sm transition-colors hover:bg-tinta hover:text-mantequilla"
               >✕</button>
             </div>
 
-            <div className="space-y-3 mb-5">
+            <ul>
               {items.map(item => (
-                <div key={item.id} className="flex items-center gap-3 bg-white rounded-2xl p-3 shadow-sm">
-                  <span className="text-3xl">{item.emoji}</span>
+                <li key={item.id} className="flex items-center gap-3 border-t-2 border-tinta py-4">
                   <div className="flex-1 min-w-0">
-                    <p className="font-body font-semibold text-espresso-900 text-sm truncate">{item.nombre}</p>
-                    <p className="font-body text-caramel-600 text-sm font-bold">
+                    <p className="font-titular text-xl leading-tight truncate">{item.nombre}</p>
+                    <p className="font-texto text-sm font-medium mt-0.5">
                       ${(item.precio * item.cantidad).toLocaleString()} COP
                     </p>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => update(item.id, item.cantidad - 1)}
-                      className="w-7 h-7 rounded-full bg-sand-300 text-espresso-900 font-bold flex items-center justify-center hover:bg-sand-400 transition-colors"
+                      aria-label={`Quitar un ${item.nombre}`}
+                      className="w-11 h-11 rounded-full border-2 border-tinta font-texto font-bold text-lg flex items-center justify-center transition-colors hover:bg-tinta hover:text-mantequilla"
                     >−</button>
-                    <span className="font-body font-bold text-espresso-900 w-5 text-center">{item.cantidad}</span>
+                    <span className="font-titular text-xl w-7 text-center">{item.cantidad}</span>
                     <button
                       onClick={() => update(item.id, item.cantidad + 1)}
-                      className="w-7 h-7 rounded-full bg-espresso-900 text-cream-50 font-bold flex items-center justify-center hover:bg-caramel-500 transition-colors"
+                      aria-label={`Agregar otro ${item.nombre}`}
+                      className="w-11 h-11 rounded-full bg-corozo text-mantequilla font-texto font-bold text-lg flex items-center justify-center transition-colors hover:bg-tinta"
                     >+</button>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="flex items-center justify-between py-3 border-t border-sand-300 mb-5">
-              <span className="font-body font-semibold text-espresso-900">Total</span>
-              <span className="font-display font-bold text-caramel-600 text-2xl">${total.toLocaleString()} COP</span>
+            <div className="flex items-baseline justify-between border-t-2 border-tinta pt-4 mb-6">
+              <span className="font-texto font-medium tracking-[0.22em] text-xs uppercase">Total</span>
+              <span className="font-titular text-3xl text-corozo">${total.toLocaleString()} COP</span>
             </div>
 
             <button
               onClick={() => { setOpen(false); onPedir(); }}
-              className="w-full bg-green-500 hover:bg-green-600 text-white font-body font-bold py-4 rounded-2xl transition-colors text-base flex items-center justify-center gap-2"
+              className="w-full min-h-[56px] bg-green-700 hover:bg-green-800 text-white font-texto font-semibold rounded-full transition-colors text-base flex items-center justify-center gap-2.5"
             >
-              <span>📱</span> Pedir por WhatsApp
+              <span className="w-2.5 h-2.5 rounded-full bg-green-300" />
+              Pedir por WhatsApp
             </button>
           </div>
         </div>
